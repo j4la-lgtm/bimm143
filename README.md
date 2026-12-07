@@ -8,7 +8,7 @@ This repo is for my UCSD bioinformatics class.
 Index of Material Introductory material: Working with R
 
 Class 04: Introduction to R
-PLS WORK
+
 Class 05: Data exploration and visualization in R
 
 Class 06: R functions and R packages from CRAN and BioConductor
