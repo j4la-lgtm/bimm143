@@ -1,0 +1,112 @@
+---
+title: "lab16"
+format: html
+---
+
+chmod 400 "bimm143_j4la.pem"
+SERVER=ubuntu@ec2-34-216-71-178.us-west-2.compute.amazonaws.com
+
+# Download
+curl -O https://ftp-trace.ncbi.nlm.nih.gov/sra/sdk/current/sratoolkit.current-ubuntu64.tar.gz
+
+# Unzip and Untar
+tar -zxvf sratoolkit.current-ubuntu64.tar.gz
+wget https://github.com/pachterlab/kallisto/releases/download/v0.44.0/kallisto_linux-v0.44.0.tar.gz
+tar -zxvf kallisto_linux-v0.44.0.tar.gz
+
+
+
+kallisto quant -i hg19.ensembl -o SRR2156849_quant SRR2156849_1.fastq SRR2156849_2.fastq
+
+kallisto quant -i hg19.ensembl -o SRR2156850_quant SRR2156850_1.fastq SRR2156850_2.fastq
+
+kallisto quant -i hg19.ensembl -o SRR2156851_quant SRR2156851_1.fastq SRR2156851_2.fastq
+
+
+scp -r -i ~/Downloads/bimm143_j4la.pem ubuntu@ec2-34-216-71-178.us-west-2.compute.amazonaws.com:~/*_quant .
+
+
+# Change these to match your key and instance address:
+export KEY=~"/c/Users/julil/Downloads/bimm143_j4la.pem"
+
+export SERVER=ubuntu@ec2-34-216-71-178.us-west-2.compute.amazonaws.com
+
+# Transfer results back to your current directory
+scp -r -i $KEY $SERVER:~/*_quant .
+
+>Q. What shell command can you use to view the top few files of your FASTQ file?
+
+You can use the command head.
+
+>Q. What length are these sequence reads?
+
+38
+
+>Q. Can you use the grep command to determine how many total reads are in this file?
+
+
+
+>Q. Does you number of reads from grep match the name of the last read in the file? If not why not?
+
+
+```{r}
+library(tximport)
+
+# Setup the folder and file-names to read
+folders <- dir(pattern = "SRR21568*")
+samples <- sub("_quant", "", folders)
+files <- file.path(folders, "abundance.h5")
+names(files) <- samples
+
+txi.kallisto <- tximport(files, type = "kallisto", txOut = TRUE)
+```
+
+old SERVER=ubuntu@ec2-34-209-220-111.us-west-2.compute.amazonaws.com
+
+
+new  ssh -i "bimm143_j4la.pem" ubuntu@ec2-44-248-148-222.us-west-2.compute.amazonaws.com
+
+SERVER=ubuntu@ec2-44-248-148-222.us-west-2.compute.amazonaws.com
+
+
+new my computer
+SERVER=ubuntu@ec2-44-248-148-222.us-west-2.compute.amazonaws.com
+
+
+wget https://github.com/pachterlab/kallisto/releases/download/v0.44.0/kallisto_linux-v0.44.0.tar.gz
+
+# Unzip and Untar the resulting file
+wget https://github.com/pachterlab/kallisto/releases/download/v0.44.0/kallisto_linux-v0.44.0.tar.gz
+
+# Unzip and Untar the resulting file
+
+tar -zxvf kallisto_linux-v0.44.0.tar.gz
+
+ Fill in the blank
+export PATH=$PATH:/home/ubuntu/kallisto_linux-v0.44.0
+
+kallisto quant -i hg19.ensembl -o SRR2156849_quant SRR2156849_1.fastq SRR2156849_2.fastq
+
+kallisto quant -i hg19.ensembl -o SRR2156850_quant SRR2156850_1.fastq SRR2156850_2.fastq
+
+kallisto quant -i hg19.ensembl -o SRR2156851_quant SRR2156851_1.fastq SRR2156851_2.fastq
+
+
+$ KEY="/c/Users/julil/Downloads/bimm143_j4la.pem"
+$ KEY="/c/Users/julil/Downloads/bimm143_j4la.pem"
+ KEY=~/Downloads/bioinf_barry.pem
+ 
+ 
+ 
+ on ur computer
+ # Make sure you are accessing your keyfile and instance
+scp -r -i ~/c/Users/julil/Downloads/bimm143_j4la.pem
+ubuntu@ec2-44-248-148-222.us-west-2.compute.amazonaws.com:~/*_quant .
+ 
+ 
+ # Change these to match your key and instance address:
+export KEY=~"/c/Users/julil/Downloads/bimm143_j4la.pem"
+export SERVER=ubuntu@ec2-44-248-148-222.us-west-2.compute.amazonaws.com
+
+# Transfer results back to your current directory
+scp -r -i $KEY $SERVER:~/*_quant .
