@@ -8,7 +8,7 @@
 
 <meta name="author" content="Julie La">
 
-<title>Class 15</title>
+<title>Class 15: Using AWS Instances</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -88,7 +88,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Class 15</h1>
+<h1 class="title">Class 15: Using AWS Instances</h1>
 </div>
 
 
@@ -111,6 +111,64 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
+<p>Nano is a simple text editor. Some key UNIX commands include</p>
+<ul>
+<li>pwd: Print Working Dir (where are we)</li>
+<li>cd: Change Directory (move around)</li>
+<li>ls: list files in current Dir</li>
+<li>mkdir: Make a new Dir (new folder)</li>
+<li>less: Pager to display/read txt files (q to exit)</li>
+<li>rm: ReMove, i.e.&nbsp;delete BE CAREFUL!!!</li>
+</ul>
+<blockquote class="blockquote">
+<p>Q. Can you list out all PDF files in your Downloads?</p>
+</blockquote>
+<p>ls ~/Downloads/*.pdf</p>
+<blockquote class="blockquote">
+<p>Q. Can I create a new dir in my ~/Downloads dir called pdfs</p>
+</blockquote>
+<p>mkdir ~/Downloads/pdfs</p>
+<blockquote class="blockquote">
+<p>Q. Can I move all my Downloads pdf files to my new pdfs dir? (i.e tidy up all my PDF files…)</p>
+</blockquote>
+<p>Change the permissions on our AWS keyfile:</p>
+<p>chmod 400 “~/Downloads/bimm143_j4la.pem”</p>
+<p>KEY=“/c/Users/julil/Downloads/bimm143_j4la.pem”</p>
+<p>SERVER=ubuntu@ec2-35-85-227-59.us-west-2.compute.amazonaws.com KEY=“/c/Users/julil/Downloads/bimm143_j4la.pem” SERVER=ubuntu@ec2-34-209-220-111.us-west-2.compute.amazonaws.com</p>
+<p>Connect to remote machine ssh -i $KEY $SERVER</p>
+<p>scp -i $KEY $SERVER:</p>
+<section id="inspect-sequences" class="level2">
+<h2 class="anchored" data-anchor-id="inspect-sequences">Inspect Sequences</h2>
+<blockquote class="blockquote">
+<p>Q1. What does the star character accomplish in gunzip *.faa.gz command here? Ask Barry, or your class neighbor, if you are not sure!</p>
+</blockquote>
+<p>Wild card, matches anything…</p>
+<blockquote class="blockquote">
+<p>Q2. How many sequences are in this mouse.1.protein.faa file? Hint: Try using grep to figure this out…</p>
+</blockquote>
+<p>57055</p>
+<blockquote class="blockquote">
+<p>Q3. What happens if you run the above head command without the &gt; mm-first.fa part?</p>
+</blockquote>
+<p>It prints it out onto the terminal.</p>
+<blockquote class="blockquote">
+<p>Q4. What happens if you were to use two ‘&gt;’ symbols (i.e.&nbsp;&gt;&gt; mm-first.fa)?</p>
+</blockquote>
+<p>It keeps the previous lines from &gt;mm-first.fa but also prints additional ones at the bottom.</p>
+</section>
+<section id="running-command-line-blast-more-blast-jobs" class="level2">
+<h2 class="anchored" data-anchor-id="running-command-line-blast-more-blast-jobs">Running command line BLAST + more BLAST jobs</h2>
+<blockquote class="blockquote">
+<p>Q5. How would you determine how many sequences are in the mm-second.fa file?</p>
+</blockquote>
+<p>I would determine how many sequences by doing grep-c “&gt;” mm-second.fa , in which, I got 95 sequences.</p>
+</section>
+<section id="analyze-your-results-in-r" class="level2">
+<h2 class="anchored" data-anchor-id="analyze-your-results-in-r">Analyze your results in R</h2>
+<blockquote class="blockquote">
+<p>Q6. From reading your results into R how many alignments did we generate statistics for in total? Tip: Useful functions here will include read.delim() and colnames() to set the missing column names. Our TSV file has no header line, so we need header=FALSE (what happens to the first alignment if you leave this out?).</p>
+</blockquote>
+<p>We generated statistics for 52447 alignments. If we left the “header=FALSE” out, we would lose the first alignment, and when using nrow(res), it would tell us we have 52446 alignments instead of 52447.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="st">"mm-second.x.zebrafish.tsv"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -118,14 +176,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">read.delim</span>(<span class="st">"mm-second.x.zebrafish.tsv"</span>, <span class="at">header=</span><span class="cn">FALSE</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#res &lt;- read.delim("mm-second.x.zebrafish.tsv")</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Set the colnames</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(res) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"qseqid"</span>, <span class="st">"sseqid"</span>, <span class="st">"pident"</span>,</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"length"</span>, <span class="st">"mismatch"</span>, <span class="st">"gapopen"</span>,</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"qstart"</span>, <span class="st">"qend"</span>, <span class="st">"sstart"</span>,</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"send"</span>, <span class="st">"evalue"</span>, <span class="st">"bitscore"</span>)</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(res)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">#colnames(res) &lt;- c("qseqid", "sseqid", "pident",</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>                  <span class="co"># "length", "mismatch", "gapopen",</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>                  <span class="co"># "qstart", "qend", "sstart",</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>                  <span class="co"># "send", "evalue", "bitscore")</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co">#nrow(res)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">read.delim</span>(<span class="st">"mm-second.x.zebrafish.tsv"</span>, <span class="at">header=</span><span class="cn">FALSE</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Set the colnames</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(res) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"qseqid"</span>, <span class="st">"sseqid"</span>, <span class="st">"pident"</span>,</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"length"</span>, <span class="st">"mismatch"</span>, <span class="st">"gapopen"</span>,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"qstart"</span>, <span class="st">"qend"</span>, <span class="st">"sstart"</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"send"</span>, <span class="st">"evalue"</span>, <span class="st">"bitscore"</span>)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(res)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>       qseqid         sseqid pident length mismatch gapopen qstart qend sstart
 1 NP_034603.2 XP_002663941.1 44.444     90       46       1    644  733    295
@@ -144,22 +212,103 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(res)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(res)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 52447</code></pre>
 </div>
 </div>
+<blockquote class="blockquote">
+<p>Q7. Using the ggplot2 package make a histogram of the bitscore values. What do you notice here? Recall that larger bitscores are better. What are the 6 number summary statistics of these bitscore values?</p>
+</blockquote>
+<p>We notice that the bitscores especially around the 200-300 range have the highest frequencies (one even exceeding 15,000 hits), while the bitscores from the 0-100 range and beyond 400 have the lowest frequencies. Much of the data is clustered in the lower bitscores values. The 6 number summary statistics of these bitscore values are minimum: 26.2, 1st quartile: 184,0, median: 225.0, mean: 223.3, 3rd quartile: 266.0, and maximum: 897.0.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(res<span class="sc">$</span>bitscore)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(res<span class="sc">$</span>bitscore)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+   26.2   184.0   225.0   223.3   266.0   897.0 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(res<span class="sc">$</span>bitscore)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="class-15-test_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="class-15-test_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
+<blockquote class="blockquote">
+<p>Q8. From a new plot determine if there is a straightforward relationship between percent identity (pident) and bitscore (bitscore) for the alignments we generated (i.e.&nbsp;a plot of pident vs bitscore)?</p>
+</blockquote>
+<p>No, there isn’t a straightforward relationship seen from the graph, as bitscores consider both percent identity as well as alignment length.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(res) <span class="sc">+</span> <span class="fu">aes</span>(pident, bitscore)<span class="sc">+</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">geom_point</span>(<span class="at">alpha=</span><span class="fl">0.2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="class-15-test_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<blockquote class="blockquote">
+<p>Q9. Finally, generate the following plot with associated trend line? Hint: The “alignment length” is in the length column. You could also estimate it from qend - qstart; why are these two not quite the same?</p>
+</blockquote>
+<p>The two aren’t quite the same as we see more spread when using qend-qstart along with smaller values on the x-axis. With pident*length, we have a more detailed and linear relationship between bitscore.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(res) <span class="sc">+</span> <span class="fu">aes</span>(<span class="at">x=</span>pident<span class="sc">*</span>length,<span class="at">y=</span>bitscore) <span class="sc">+</span> </span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">geom_point</span>(<span class="at">alpha=</span><span class="fl">0.2</span>) <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">method=</span><span class="st">"lm"</span>, <span class="at">col=</span><span class="st">"red"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="class-15-test_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(res) <span class="sc">+</span> <span class="fu">aes</span>(<span class="at">x=</span>qend<span class="sc">-</span>qstart, <span class="at">y=</span>bitscore) <span class="sc">+</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">geom_point</span>(<span class="at">alpha=</span><span class="fl">0.2</span>) <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">method=</span><span class="st">"lm"</span>, <span class="at">col=</span><span class="st">"red"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="class-15-test_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<blockquote class="blockquote">
+<p>Q10. Can you generate a similar plot with -log(evalue) on the y-axis? Why do we typically work with -log values in this case? Note that an E-value of exactly 0 gives Inf here, so those points will be dropped from your plot.</p>
+</blockquote>
+<p>We do this to see a more linear relationship and to more clearly recognize statistically significant values. Flipping the y axis also helps as the trend line and data points are from an increasing viewpoint, making them easier to read.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(res) <span class="sc">+</span> <span class="fu">aes</span>(<span class="at">x=</span>pident<span class="sc">*</span>length,<span class="at">y=</span><span class="sc">-</span><span class="fu">log</span>(evalue)) <span class="sc">+</span> </span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">geom_point</span>(<span class="at">alpha=</span><span class="fl">0.2</span>) <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">method=</span><span class="st">"lm"</span>, <span class="at">col=</span><span class="st">"red"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: Removed 284 rows containing non-finite outside the scale range
+(`stat_smooth()`).</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="class-15-test_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
 
 </main>
 <!-- /main column -->
