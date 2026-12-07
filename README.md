@@ -13,8 +13,6 @@ Class 05: Data exploration and visualization in R
 
 Class 06: R functions and R packages from CRAN and BioConductor
 
-Using R and Other Tools for Bioinformatics Analyses
-
 Class 07: Hands on with Principal Component Analysis (PCA)
 
 [Class 08: Unsupervised Learning Mini-Project](https://github.com/j4la-lgtm/bimm143/blob/fcca7a38def665ed4a7932b8ba99c8de4b472319/wk%204%20thursday/wk%204%20thursdayyy.md)
