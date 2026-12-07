@@ -33,4 +33,4 @@ Class 14: RNA-Seq analysis mini-project
 
 Class 16 & 17: Essential UNIX for bioinformatics & Analyzing sequencing data in the cloud
 
-Class 18: Mini Project: Investigating Pertussis Resurgence
+Class 18: Mini Project: Investigating Pertussis Resurgence https://github.com/j4la-lgtm/bimm143/blob/8d046f5e9062e3c299b0746f1acebf4e5b77f4dc/kj/Lab19%20Pertussis%20Resurgence%20(mini-project).md
