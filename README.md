@@ -24,7 +24,7 @@ Class 09: Candy Mini-Project
 Class 10: Structural Bioinformatics (Pt. 1)
 
 Class 11: Protein Structure Prediction with AlphaFold
-
+ 
 Class 12: Genome Informatics
 
 Class 13: Transcriptomics and the analysis of RNA-Seq data
