@@ -3,7 +3,7 @@
 Bioinformatics class
 
 ```         
-This repo is for my UCSD bioinformatics class. 
+This repo is for my UCSD bioinformatics class.
 ```
 Index of Material Introductory material: Working with R
 
