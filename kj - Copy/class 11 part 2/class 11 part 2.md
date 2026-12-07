@@ -1,0 +1,13 @@
+# class 11 part 2
+
+
+## Quarto
+
+Quarto enables you to weave together content and executable code into a
+finished document. To learn more about Quarto see <https://quarto.org>.
+
+``` r
+1 + 1
+```
+
+    [1] 2
